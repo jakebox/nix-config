@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   _module.args.mainSSHKey = "lanolin-key";
@@ -18,6 +18,7 @@
     pkgs.restic
     pkgs.nix-output-monitor
     pkgs.claude-code
+    inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   programs.zsh = {

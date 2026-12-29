@@ -27,6 +27,11 @@
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     claude-code-nix.url = "github:sadjow/claude-code-nix";
+
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs:
@@ -63,6 +68,7 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.users.jacob = import ./home/server-nixos.nix;
+              home-manager.extraSpecialArgs = { inherit inputs; };
               nixpkgs.overlays = [ claudeCodeOverlay ];
             }
           ];
@@ -87,6 +93,7 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.users.jacob = import ./home/personal-mac.nix;
+              home-manager.extraSpecialArgs = { inherit inputs; };
               nixpkgs.overlays = [
                 claudeCodeOverlay
                 (final: prev:

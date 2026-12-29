@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 {
   _module.args.mainSSHKey = "prism-key";
@@ -28,6 +28,7 @@
     neovide
     claude-code
     taskwarrior-tui
+    inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   programs.zsh = {
