@@ -3,6 +3,8 @@
 {
   programs.firefox = {
     enable = true;
+    # Firefox itself comes from the Homebrew cask; nix only manages the profile
+    package = null;
 
     profiles.default = {
       id = 0;
@@ -32,8 +34,8 @@
           keyword = "map";
         }
         {
-          name = "Metrolink";
-          url = "https://metrolinktrains.com/";
+          name = "Google Flights";
+          url = "https://flights.google.com/";
         }
         {
           name = "Peacock";
@@ -61,6 +63,14 @@
             {
               name = "Discover";
               url = "https://www.discover.com/login/?Aff=Bank";
+            }
+            {
+              name = "Amex";
+              url = "https://www.americanexpress.com/en-us/account/login/";
+            }
+            {
+              name = "Citi";
+              url = "https://www.citi.com/login";
             }
           ];
         }
@@ -119,12 +129,16 @@
           name = "Misc";
           bookmarks = [
             {
-              name = "Liondine";
-              url = "https://liondine.com/";
+              name = "AbeBooks";
+              url = "https://www.abebooks.com/";
             }
             {
-              name = "Beerbelly";
-              url = "https://beerbellyapp.com/";
+              name = "Messages";
+              url = "https://messages.google.com/";
+            }
+            {
+              name = "CorePower Yoga";
+              url = "https://www.corepoweryoga.com/";
             }
           ];
         }
@@ -142,6 +156,19 @@
         "browser.urlbar.suggest.searches" = false;
         "browser.urlbar.suggest.bookmark" = true;
         "browser.urlbar.suggest.recentsearches" = false;
+        "browser.urlbar.suggest.engines" = false;
+        "browser.urlbar.suggest.openpage" = false;
+        "browser.urlbar.suggest.quickactions" = false;
+        "browser.urlbar.suggest.topsites" = false;
+        "browser.urlbar.suggest.quicksuggest.nonsponsored" = false;
+
+        # Search engines
+        "browser.search.defaultenginename" = "Google";
+        "browser.search.hiddenOneOffs" = "Bing,DuckDuckGo,Amazon.com,eBay,Twitter,Wikipedia (en)";
+
+        # Layout
+        "sidebar.verticalTabs" = true;
+        "browser.toolbars.bookmarks.visibility" = "never";
 
         # Toolbar
         "identity.fxaccounts.toolbar.enabled" = false;
@@ -153,6 +180,15 @@
         "privacy.trackingprotection.enabled" = true;
         "privacy.globalprivacycontrol.enabled" = true;
         "signon.rememberSignons" = false;
+        "browser.contentblocking.category" = "custom";
+        "extensions.formautofill.creditCards.enabled" = false;
+        "privacy.sanitize.sanitizeOnShutdown" = true;
+        "privacy.clearOnShutdown_v2.historyFormDataAndDownloads" = true;
+        "privacy.clearOnShutdown_v2.formdata" = true;
+        "privacy.clearOnShutdown_v2.cookiesAndStorage" = false;
+        "privacy.clearOnShutdown_v2.cache" = false;
+        "nimbus.rollouts.enabled" = false;
+        "browser.shell.checkDefaultBrowser" = false;
 
         # Disable sidebar
         "browser.sidebar.enabled" = false;
